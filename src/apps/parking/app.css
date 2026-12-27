@@ -1,0 +1,55 @@
+.x-parking{--page:#eceeea;--card:#fff;--ink:#1b1f23;--mute:#565d63;--line:#d3d7d2;--deep:#24282d;--accent:#ffc629}
+.x-parking :focus-visible{outline-color:#1b1f23}
+.x-parking .lot :focus-visible{outline-color:#fff;outline-offset:1px}
+.x-parking .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.x-parking .top{margin-bottom:4px}
+.x-parking .sub{text-wrap:pretty;max-width:none}
+.x-parking .sub b{color:var(--ink);font-weight:650}
+.x-parking .layout{display:grid;gap:12px;margin:12px -6px 0}
+.x-parking .layout>*{min-width:0}
+.x-parking .lot{background:#24282d;color:#fff;border-radius:22px;padding:8px}
+.x-parking .shift{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:start;border-radius:16px;padding:5px 4px 5px 0;transition:background-color .15s}
+.x-parking .shift.on{background:#3c434b}
+.x-parking .lot button{border:0;background:none;color:inherit;padding:0}
+.x-parking .who{min-height:76px;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0 4px 0 7px!important;border-radius:12px}
+.x-parking .amount{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.x-parking .amount b{font-size:1.08rem;font-weight:700;color:#ffc629}
+.x-parking .name{font-size:.84rem;font-weight:600;line-height:1.15}
+.x-parking .who small{font-size:.78rem;line-height:1.2;color:#cdd3d8;margin-top:2px}
+.x-parking .bays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid #eef0ec;border-left:2.5px solid #eef0ec}
+.x-parking .bay{position:relative;display:grid;place-items:center;height:76px;border-right:2.5px solid #eef0ec!important}
+.x-parking button.bay[aria-pressed=true]{background:#717b85}
+.x-parking .car{width:auto;height:70px;transition:opacity .15s}
+.x-parking .quiet .car{opacity:.45}
+.x-parking .ok{position:absolute;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#1b1f23}
+.x-parking .bay .tag{padding:0 4px;font-size:.82rem}
+.x-parking .tag{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:26px;height:24px;padding:0 6px;border-radius:7px;background:#ffc629;color:#1b1f23;font-size:.86rem;font-weight:700;line-height:1;white-space:nowrap}
+.x-parking .bay .tag{position:absolute;top:26px}
+.x-parking .tag.differ{background:#fff}
+.x-parking .tag.settled{background:#24282d;color:#fff;padding:0 4px;font-size:.78rem}
+.x-parking .note{grid-column:2;display:flex;align-items:center;gap:7px;min-height:44px;font-size:.84rem;font-weight:550;text-align:left;border-radius:10px}
+.x-parking .note[aria-pressed=true]{background:#717b85;padding:0 8px!important}
+.x-parking .key{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;margin:6px 6px 2px;padding:0;font-size:.78rem;color:#e3e6e8}
+.x-parking .key li{display:flex;align-items:center;gap:6px}
+.x-parking .key .ok{position:static}
+.x-parking .key .tag.settled{background:#4b545d}
+.x-parking .key .tag{min-width:22px;height:20px;padding:0 4px}
+.x-parking .panel{background:#ffc629;color:#1b1f23}
+.x-parking .panel :focus-visible{outline-color:#1b1f23}
+.x-parking .ask{display:flex;align-items:center;gap:11px}
+.x-parking .ask>div{flex:1;min-width:0}
+.x-parking .ask p{font-size:.92rem}
+.x-parking .stamp{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:9px;background:#fff;font-size:.88rem;font-weight:650}
+.x-parking .q{font-size:1.16rem;line-height:1.32;font-weight:550;margin-top:10px}
+.x-parking .panel .btn{background:#1b1f23;color:#fff}
+.x-parking .panel .btn.alt{background:#fff;color:#1b1f23}
+.x-parking .fair{font-size:.92rem;margin-top:14px}
+@media(max-width:359px){.x-parking .shift{grid-template-columns:minmax(0,1fr);padding:6px 4px}.x-parking .note{grid-column:1}.x-parking .who{display:grid;grid-template-columns:auto 1fr;column-gap:10px;padding:0 4px 6px!important;min-height:44px}.x-parking .amount{grid-row:span 2;margin:0}}
+@media(min-width:900px){
+  .x-parking .layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin:22px 0 0;align-items:start}
+  .x-parking .lot{padding:14px;border-radius:26px}
+  .x-parking .shift{grid-template-columns:150px minmax(0,1fr);padding:8px 8px 8px 4px}
+  .x-parking .who{min-height:104px}.x-parking .bay{height:104px}.x-parking .car{height:96px}.x-parking .bay .tag{top:38px;padding:0 7px;font-size:1rem;height:28px}
+  .x-parking .amount .face{width:44px;height:44px}.x-parking .amount b{font-size:1.4rem}.x-parking .name{font-size:1rem}.x-parking .who small{font-size:.9rem}.x-parking .note{font-size:.95rem}
+  .x-parking .panel{padding:24px;border-radius:26px}.x-parking .q{font-size:1.4rem}
+}

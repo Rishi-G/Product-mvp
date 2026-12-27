@@ -2,31 +2,26 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './fonts.css'
 import './style.css'
-import { Bar, Swatch } from './shared/ui.jsx'
 import Parking from './apps/parking/App.jsx'
 import Health from './apps/health/App.jsx'
 import Fintech from './apps/fintech/App.jsx'
 import Hiring from './apps/hiring/App.jsx'
 import Marketing from './apps/marketing/App.jsx'
 import Delivery from './apps/delivery/App.jsx'
-import { summary as parking } from './apps/parking/bars.js'
-import { summary as health } from './apps/health/bars.js'
-import { summary as fintech } from './apps/fintech/bars.js'
-import { summary as hiring } from './apps/hiring/bars.js'
-import { summary as marketing } from './apps/marketing/bars.js'
-import { summary as delivery } from './apps/delivery/bars.js'
+import ParkingMini from './apps/parking/Mini.jsx'
+import HealthMini from './apps/health/Mini.jsx'
+import FintechMini from './apps/fintech/Mini.jsx'
+import HiringMini from './apps/hiring/Mini.jsx'
+import MarketingMini from './apps/marketing/Mini.jsx'
+import DeliveryMini from './apps/delivery/Mini.jsx'
 export const APPS = [
-  ['parking', 'LotLedger', 'Parking', 'Find the money that left the lot without being recorded.', Parking, parking],
-  ['health', 'ClaimReady', 'Healthcare', 'Catch what will bounce a cashless claim before it is sent.', Health, health],
-  ['fintech', 'DueRight', 'Fintech', 'Collect late invoices without losing the buyer.', Fintech, fintech],
-  ['hiring', 'ProofHire', 'Recruitment', 'Rank people by proof of skill, not by a polished resume.', Hiring, hiring],
-  ['marketing', 'AnswerCheck', 'Marketing', 'See what AI assistants get wrong about a local business.', Marketing, marketing],
-  ['delivery', 'AgentGate', 'Project delivery', 'Decide which AI agents are safe to launch.', Delivery, delivery],
+  ['parking', 'LotLedger', 'Parking', 'Find the money that left the lot without being recorded.', Parking, ParkingMini],
+  ['health', 'ClaimReady', 'Healthcare', 'Catch what will bounce a cashless claim before it is sent.', Health, HealthMini],
+  ['fintech', 'DueRight', 'Fintech', 'Collect late invoices without losing the buyer.', Fintech, FintechMini],
+  ['hiring', 'ProofHire', 'Recruitment', 'Rank people by proof of skill, not by a polished resume.', Hiring, HiringMini],
+  ['marketing', 'AnswerCheck', 'Marketing', 'See what AI assistants get wrong about a local business.', Marketing, MarketingMini],
+  ['delivery', 'AgentGate', 'Project delivery', 'Decide which AI agents are safe to launch.', Delivery, DeliveryMini],
 ]
-function HomeRow({ id, name, field, summary }) {
-  const { finding, bar } = summary()
-  return <li><a href={'#/' + id}><span className="name"><b>{name}</b> <span className="quiet field-name">{field}</span></span><Bar {...bar} /><span className="said">{finding}</span></a></li>
-}
 function Root() {
   const read = () => location.hash.slice(2)
   const [at, setAt] = useState(read)
@@ -34,13 +29,12 @@ function Root() {
   const app = APPS.find(a => a[0] === at)
   useEffect(() => { document.title = app ? `${app[1]}, ${app[2]} MVP` : 'Six product MVPs, Rishi Gautam' }, [app])
   if (!app) return <main className="home">
-    <header><h1>Six tools that show what the record leaves out</h1>
-      <p>Rishi Gautam, product design lead</p>
-      <p>In every bar, <Swatch kind="solid">solid</Swatch> is what the record contains and <Swatch kind="gap">hatched</Swatch> is the gap.</p></header>
-    <nav aria-label="Products"><ul className="index">{APPS.map(([id, name, field, , , summary]) => <HomeRow key={id} {...{ id, name, field, summary }} />)}</ul></nav>
-    <footer><p>All names, plates, patients and amounts are sample data.</p></footer></main>
+    <header><h1>Six tools for problems people already have</h1><p>Designed by Rishi Gautam, product design lead. Each one opens and works. Try any of them.</p></header>
+    <nav aria-label="Tools"><ul className="tiles">{APPS.map(([id, name, field, line, , Mini]) => <li key={id}><a className={'tile t-' + id} href={'#/' + id}><small>{field}</small><b>{name}</b><p>{line}</p><span className="open">Open {name}</span><Mini /></a></li>)}</ul></nav>
+    <p className="foot">All names, plates, patients and amounts are sample data.</p></main>
   const View = app[4]
-  return <main className="app"><header><a className="back" href="#/">All products</a><h1>{app[1]}</h1></header><View />
-    <footer><p>{app[3]}</p><p>Sample data. Nothing you change is saved or sent.</p></footer></main>
+  return <main className={'app x-' + app[0]}><div className="wrap">
+    <div className="top"><a href="#/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>All tools</a><b>{app[1]}</b></div>
+    <View /><p className="foot">{app[3]} Sample data. Nothing you change is saved or sent.</p></div></main>
 }
 createRoot(document.getElementById('root')).render(<Root />)

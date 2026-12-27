@@ -6,8 +6,8 @@
 
 **What I think is missing.** A simple fact check for one small business, with fixes in order.
 
-**What the MVP does.** Compares pasted assistant answers with the owner's confirmed facts, separates wrong from absent for phone and hours, and orders the fixes.
+**What the MVP does.** Compares pasted assistant answers with the owner's confirmed facts, separates wrong from missing for phone and hours, and orders the fixes.
 
-**Limits.** Answers are pasted by hand, and matching is by text, so a reworded service name or a different area reads as absent, and a sentence such as "does not offer root canal" still counts as a match.
+**Limits.** Answers are pasted by hand, and matching is by text, so a reworded service name or a different area reads as missing, and a sentence such as "does not offer root canal" still counts as a match.
 
 **Next.** Run the same questions weekly and show the change after each fix.

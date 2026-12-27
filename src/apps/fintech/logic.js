@@ -25,13 +25,15 @@ export function assess(inv, today, bankRate) {
   return { ...inv, due, late, interest: interest(inv.amount, late, bankRate), step, why }
 }
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN')
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+export const niceDate = s => { const [y, m, day] = s.split('-').map(Number); return `${day} ${MONTHS[m - 1]} ${y}` }
 // The message always asks for the same thing as the recommended step.
 export function message(i) {
-  const head = `Hello, invoice ${i.id} for ${inr(i.amount)}`, was = `${head} was due on ${i.due} and is now ${i.late} days late.`
+  const head = `Hello, invoice ${i.id} for ${inr(i.amount)}`, was = `${head} was due on ${niceDate(i.due)} and is now ${i.late} ${i.late === 1 ? 'day' : 'days'} late.`
   const owed = `Interest worked out so far is ${inr(i.interest)}.`
   switch (i.step) {
     case 'Wait':
-    case 'Friendly reminder': return `${head} is due on ${i.due}. Please tell us if anything is missing at your end.`
+    case 'Friendly reminder': return `${head} is due on ${niceDate(i.due)}. Please tell us if anything is missing at your end.`
     case 'Discount on TReDS': return `${was} We would like to discount it on TReDS, so that we are paid now and you pay the financier later. Could you accept the invoice on the platform this week?`
     case 'Reminder with dates': return `${was} ${owed} Could you confirm a payment date this week?`
     case 'Offer a payment plan': return `${was} We value working with you and would like to make this easy to clear. Would three equal monthly payments of about ${inr(i.amount / 3)} work, with the first one this week? If another plan suits you better, please suggest it.`

@@ -1,0 +1,63 @@
+.x-hiring{--page:#f4f6fc;--card:#fff;--ink:#0d1636;--mute:#59627e;--line:#dfe4f1;--deep:#0d1636;--accent:#1230d8;--tint:#e8edff}
+.x-hiring .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.x-hiring .top{margin-bottom:6px}
+.x-hiring h1{text-wrap:wrap}
+.x-hiring ul{list-style:none;margin:0;padding:0}
+.x-hiring .layout{display:grid;gap:12px;margin:14px -6px 0}
+.x-hiring .layout>*{min-width:0}
+.x-hiring .board{background:var(--card);border-radius:20px;padding:8px 6px 12px}
+.x-hiring table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.x-hiring thead td{width:104px}
+.x-hiring td,.x-hiring th{padding:0;text-align:center}
+.x-hiring tr>:first-child{text-align:left;padding-left:8px;font-size:.86rem;font-weight:550;line-height:1.2}
+.x-hiring .on{background:var(--tint)}
+.x-hiring thead .on{border-radius:16px 16px 0 0}
+.x-hiring tfoot .on{border-radius:0 0 16px 16px;color:var(--accent)}
+.x-hiring table button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:51px;padding:0;border:0;background:none;border-radius:14px}
+.x-hiring thead button{padding:9px 0 6px;font-size:.88rem;font-weight:600}
+.x-hiring tfoot button{min-height:44px;font-size:1.08rem;font-weight:700;font-variant-numeric:tabular-nums}
+.x-hiring .proof{display:grid;place-items:center;flex:none;width:50px;height:45px;border-radius:12px;transition:background-color .15s}
+.x-hiring .proof.demo{background:#1230d8;color:#fff}
+.x-hiring .proof.reference{background:#4d6bff;color:#fff}
+.x-hiring .proof.link{background:#b9c7ff;color:#14269a}
+.x-hiring .proof.claim{background:#fff;color:#5d6682;border:1.5px solid #cfd6ea}
+.x-hiring .proof.none{color:#7c86a0}
+.x-hiring .key{display:flex;flex-wrap:wrap;gap:5px 12px;margin:9px 8px 0;padding-top:10px;border-top:1px solid var(--line);font-size:.8rem;color:var(--mute)}
+.x-hiring .key li{display:flex;align-items:center;gap:5px}
+.x-hiring .key .proof{width:20px;height:20px;border-radius:6px}
+.x-hiring .key svg{width:15px;height:15px}
+.x-hiring .side{display:grid;gap:12px;align-content:start}
+.x-hiring .panel h2{font-size:.94rem;font-weight:500;letter-spacing:0;color:#aebbf0}
+.x-hiring .q{font-size:1.14rem;line-height:1.32;font-weight:500;margin-top:4px}
+.x-hiring .panel .btn{display:inline-flex;align-items:center;gap:6px}
+.x-hiring .panel .btn.alt{background:#26315c}
+.x-hiring .promise{color:var(--mute);font-size:.92rem;padding:0 6px}
+.x-hiring .file li,.x-hiring .asks li{display:flex;align-items:center;gap:12px;padding:8px 0}
+.x-hiring .file ul,.x-hiring .asks ul{margin-top:8px}
+.x-hiring .card li>div{flex:1;min-width:0}
+.x-hiring .card li span:not(.proof){display:block;color:var(--mute);font-size:.92rem}
+.x-hiring .card li b{font-weight:600}
+.x-hiring .quiet{min-height:44px;padding:0 8px;margin-right:-8px;border:0;background:none;color:var(--accent);font-weight:600;border-radius:10px}
+.x-hiring .more{margin-top:0}
+.x-hiring .picker{width:min(100%,460px);max-width:none;max-height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--ink)}
+.x-hiring .picker::backdrop{background:rgba(13,22,54,.6)}
+.x-hiring .picker>div{padding:20px 16px}
+.x-hiring .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.x-hiring .picker li button{display:flex;align-items:center;gap:12px;width:100%;padding:6px 12px 6px 6px;border:0;border-radius:16px;background:none;text-align:left}
+.x-hiring .picker li button:hover{background:#f4f6fc}
+.x-hiring .picker li button[aria-pressed=true]{background:var(--tint)}
+.x-hiring .picker li b{flex:1;font-weight:600}
+.x-hiring .picker li span:last-child{color:var(--mute);font-size:.92rem}
+.x-hiring .cancel{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;background:#e9edf7;font-weight:650}
+@media(max-width:359px){.x-hiring thead td{width:84px}.x-hiring tr>:first-child{padding-left:3px;font-size:.76rem}.x-hiring table .proof{width:44px}.x-hiring table .face{width:44px;height:44px}.x-hiring thead button{font-size:.82rem}}
+@media(min-width:600px){.x-hiring .picker{margin:auto;border-radius:24px}}
+@media(min-width:900px){
+  .x-hiring .layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin:24px 0 0;align-items:start}
+  .x-hiring .board{border-radius:24px;padding:14px}
+  .x-hiring thead td{width:150px}.x-hiring tr>:first-child{font-size:1rem}
+  .x-hiring table .proof{width:84px;height:52px;border-radius:14px}.x-hiring table button{min-height:60px}
+  .x-hiring table .face{width:68px;height:68px}.x-hiring thead button{font-size:1rem}.x-hiring tfoot button{font-size:1.3rem}
+  .x-hiring .key{font-size:.88rem;margin-top:14px;padding-top:14px}
+  .x-hiring .panel{padding:24px;border-radius:24px}.x-hiring .q{font-size:1.4rem}
+  .x-hiring .key .proof{margin-right:1px}
+}

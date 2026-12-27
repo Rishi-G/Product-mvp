@@ -6,7 +6,7 @@
 
 **What I think is missing.** The advice exists. What I wanted to try is putting it to work: one page that turns "how much may this agent do alone" into a clear list of controls.
 
-**What the MVP does.** Places each agent on one of four levels, lists the controls that level needs, compares cost with value, and says Go, Fix first or Stop.
+**What the MVP does.** Places each agent on one of four levels, lists the controls that level needs, compares cost with value, and says Go, Not yet or Stop.
 
 **Limits.** The levels and controls are my own proposal, not a published standard.
 

@@ -12,3 +12,12 @@ test('each kind of leak is found once', () => {
 })
 test('worst shift comes first', () => { const a = auditAll(shifts); expect(a[0].leak).toBeGreaterThanOrEqual(a[1].leak) })
 test('paying more than the tariff never lowers the leak', () => expect(auditShift({ id: 'x', cashHanded: 100, exits: [{ plate: 'A', minutes: 30, ticket: null, mode: 'cash', paid: 100 }] }).leak).toBe(0))
+test('with a tariff of 12.5 the lines are whole rupees and add up to the shift total', () => {
+  const rates = { firstHour: 12.5, perHour: 12.5, cap: 200 }
+  const x = (plate, minutes) => ({ plate, minutes, ticket: null, mode: 'cash', paid: 0 })
+  for (const r of [...auditAll(shifts, rates), auditShift({ id: 'x', cashHanded: 0, exits: [x('A', 50), x('B', 50)] }, rates)]) {
+    expect(r.issues.every(i => Number.isInteger(i.loss))).toBe(true)
+    expect(r.issues.reduce((s, i) => s + Math.round(i.loss), 0)).toBe(Math.round(r.leak))
+  }
+})
+test('a shortfall under half a rupee is not a flag', () => expect(auditShift({ id: 'x', cashHanded: 40, exits: [{ plate: 'A', minutes: 30, ticket: 'T1', mode: 'cash', paid: 40 }] }, { firstHour: 40.4 }).issues).toHaveLength(0))

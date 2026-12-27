@@ -16,3 +16,8 @@ test('the message asks for the same thing as the step', () => {
   expect(m(0)).toContain('three equal monthly payments'); expect(m(0)).not.toContain('Interest'); expect(m(1)).toContain('TReDS'); expect(m(2)).toContain('Samadhaan')
   expect(assess({ ...invoices[0], accepted: '2026-06-01' }, TODAY, 6.25).step).toBe('Final date, then formal notice')
 })
+test('dates in the message are written the way people write them', () => {
+  const m = i => message(assess(invoices[i], TODAY, 6.25))
+  expect(m(0)).toContain('was due on 4 Oct 2026 and is now 83 days late'); expect(m(4)).toContain('is due on 30 Dec 2026')
+  for (const i of [0, 1, 2, 3, 4]) expect(m(i)).not.toMatch(/\d{4}-\d{2}/)
+})
