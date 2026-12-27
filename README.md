@@ -20,7 +20,7 @@ npm test        # rules behind every product
 npm run build   # static site in dist/
 ```
 
-## One drawing for all six
+## How the screens work
 
 Every tool answers one plain question with one picture you can tap: a parking lot, patients in rings, money as tokens, a proof board, a chat, a staircase. A dark panel then gives the single next thing to do. Base styles, drawn faces and form parts are in `src/shared` and `src/style.css`; each tool sets its own colours in its `app.css`.
 
