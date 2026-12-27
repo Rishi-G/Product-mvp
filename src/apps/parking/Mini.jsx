@@ -1,4 +1,4 @@
-import { Car } from './App.jsx'
+import { Car } from './parts.jsx'
 // A crop of the lot: four bays from above, one flagged.
 export default () => <svg className="mini" viewBox="0 0 320 170" aria-hidden="true">
   <path d="M0 14H320M8 14V170M84 14V170M160 14V170M236 14V170M312 14V170" stroke="#eef0ec" strokeWidth="4" fill="none" />
