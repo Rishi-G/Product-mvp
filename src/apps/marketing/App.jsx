@@ -1,16 +1,25 @@
 import { useState } from 'react'
-import { audit, fixes, FIELDS } from './logic.js'
+import { audit, fixes, pieces, FIELDS } from './logic.js'
 import { facts as f0, answers as a0 } from './data.js'
-import { Stat, Tag, Row } from '../../shared/ui.jsx'
-const LABEL = { name: 'Business name', phone: 'Phone', area: 'Area', hours: 'Opening hours', service: 'Main service' }
+import { LABEL, segments, label, result, finding } from './bars.js'
+import { Finding, Swatch, Row, DetailTitle } from '../../shared/ui.jsx'
+const KIND = { right: 'solid', wrong: 'gap', absent: 'empty' }
+const Piece = ({ p }) => p.state === 'right' ? <u>{p.text}</u> : p.state === 'wrong' ? <mark title={`Wrong: ${LABEL[p.field].toLowerCase()}`}>{p.text}</mark> : p.text
 export default function App() {
   const [facts, setFacts] = useState(f0), [ans, setAns] = useState(a0), [sel, setSel] = useState(1)
   const res = ans.map(a => audit(facts, a.text)), cur = res[sel], todo = fixes(res)
   return <>
-    <div className="stats"><Stat label="Answers that name you" value={`${res.filter(r => r.seen).length} of ${res.length}`} /><Stat label="Wrong facts found" value={res.flatMap(r => r.rows).filter(r => r.state === 'wrong').length} tone="bad" /><Stat label="First fix" value={todo[0] ? LABEL[todo[0].field] : 'None'} /></div>
-    <div className="split"><section><h2>What assistants say</h2>{ans.map((a, i) => <Row key={a.source} on={i === sel} click={() => setSel(i)} title={a.source} sub={res[i].score == null ? 'Add your business name first' : res[i].seen ? 'Names your business' : 'Does not name you'} right={<Tag tone={res[i].score >= 80 ? 'good' : res[i].score ? 'warn' : res[i].score == null ? '' : 'bad'}>{res[i].score ?? 'Not checked'}</Tag>} />)}
-      <h3 data-detail tabIndex={-1}>{ans[sel].source} said</h3><label className="field"><span>Paste a real answer here</span><textarea rows={5} value={ans[sel].text} onChange={e => setAns(ans.map((a, i) => i === sel ? { ...a, text: e.target.value } : a))} /></label>
-      <div className="chips">{cur.rows.map(r => <Tag key={r.field} tone={r.state === 'right' ? 'good' : r.state === 'wrong' ? 'bad' : ''}>{LABEL[r.field]}: {r.state}</Tag>)}</div></section>
-    <section><h2>Fix in this order</h2>{todo.length ? <ol className="todo">{todo.map(t => <li key={t.field}>{t.text}</li>)}</ol> : <p className="empty">Nothing to fix in the facts that were checked.</p>}
-      <h3>Your confirmed facts</h3><div className="fields">{FIELDS.map(k => <label className="field" key={k}><span>{LABEL[k]}</span><input value={facts[k]} onChange={e => setFacts({ ...facts, [k]: e.target.value })} /></label>)}</div></section></div></>
+    <Finding>{finding(res)}.</Finding>
+    <div className="layout">
+      <section><h2>What assistants say</h2>
+        <p className="key">Each block is one of your facts. <Swatch kind="solid">Solid</Swatch> is right, <Swatch kind="gap">hatched</Swatch> is wrong and <Swatch kind="empty">outlined</Swatch> is absent.</p>
+        <ul className="rows">{ans.map((a, i) => <Row key={a.source} on={i === sel} click={() => setSel(i)} title={a.source} sub={res[i].score == null ? 'Add your business name first' : res[i].seen ? 'Names your business' : 'Does not name you'} result={result(res[i])} bar={{ segs: segments(res[i]), max: FIELDS.length, label: label(res[i]) }} />)}</ul></section>
+      <section className="detail"><DetailTitle>{ans[sel].source} said</DetailTitle>
+        <p className="said-text">{pieces(facts, ans[sel].text).map((p, i) => <Piece key={i} p={p} />)}</p>
+        <ul className="lines facts">{cur.rows.map(r => <li key={r.field}><span>{LABEL[r.field]}</span>{KIND[r.state] ? <Swatch kind={KIND[r.state]}>{r.state}</Swatch> : <span className="quiet">{r.state}</span>}</li>)}</ul>
+        <p className="quiet">{cur.score == null ? 'Add your business name to get a score.' : `Score: ${cur.score} of 100${cur.seen ? '' : ', because the answer does not name you'}.`}</p>
+        <label className="field"><h3 id="paste">Paste a real answer here</h3><textarea rows={5} aria-labelledby="paste" value={ans[sel].text} onChange={e => setAns(ans.map((a, i) => i === sel ? { ...a, text: e.target.value } : a))} /></label></section>
+      <section><h2>Fix in this order</h2>{todo.length ? <ol className="why">{todo.map(t => <li key={t.field}>{t.text}</li>)}</ol> : <p>Nothing to fix in the facts that were checked.</p>}
+        <h3>Your confirmed facts</h3><div className="fields wide">{FIELDS.map(k => <label className="field" key={k}><span>{LABEL[k]}</span><input value={facts[k]} onChange={e => setFacts({ ...facts, [k]: e.target.value })} /></label>)}</div></section>
+    </div></>
 }
