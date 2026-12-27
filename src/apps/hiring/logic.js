@@ -10,7 +10,7 @@ export function score(candidate, role) {
     if (PROOF[p] < 0.6) gaps.push({ ...s, proof: p })
   }
   gaps.sort((a, b) => b.weight - a.weight)
-  return { proven: Math.round((got / total) * 100), claimed: Math.round((claimed / total) * 100), gaps, ask: gaps[0] ? question(gaps[0]) : 'All key skills have proof. Move to the team interview.' }
+  return { proven: Math.round((got / total) * 100), claimed: Math.round((claimed / total) * 100), gaps, ask: gaps[0] ? question(gaps[0]) : 'Every skill has at least a work link. A person decides the next step.' }
 }
 export function question({ name, proof }) {
   return proof === 'none' ? `Ask if they have used ${name}. It may only be missing from the resume.` : `Ask for one ${name} decision they made, what went wrong and what they changed.`

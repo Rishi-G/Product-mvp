@@ -11,6 +11,7 @@ export function gate(a) {
   const missing = level.needs.filter(n => !a.controls.includes(n))
   const overspend = a.monthlyCost > a.monthlyValue
   const decision = missing.length === 0 && !overspend ? 'Go' : missing.includes('Named owner') || missing.length > level.needs.length / 2 ? 'Stop' : 'Fix first'
-  const lower = missing.length && level.id > 2 ? 'Or launch it as "Drafts" with a person approving, and move up later.' : ''
+  const draft = LEVELS[1].needs.filter(n => !a.controls.includes(n))
+  const lower = missing.length && level.id > 2 ? 'Or launch it as "Drafts" with a person approving, and move up later. ' + (draft.length ? `That still needs: ${draft.join(', ').toLowerCase()}.` : 'The controls for that are in place.') : ''
   return { level, missing, overspend, decision, lower, ready: Math.round((1 - missing.length / level.needs.length) * 100) }
 }

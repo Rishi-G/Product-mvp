@@ -11,3 +11,4 @@ test('each kind of leak is found once', () => {
   expect(by('plate')).toHaveLength(1); expect(by('cash_gap')[0].loss).toBe(100); expect(r.leak).toBe(220)
 })
 test('worst shift comes first', () => { const a = auditAll(shifts); expect(a[0].leak).toBeGreaterThanOrEqual(a[1].leak) })
+test('paying more than the tariff never lowers the leak', () => expect(auditShift({ id: 'x', cashHanded: 100, exits: [{ plate: 'A', minutes: 30, ticket: null, mode: 'cash', paid: 100 }] }).leak).toBe(0))

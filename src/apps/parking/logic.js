@@ -19,7 +19,7 @@ export function auditShift(shift, rates) {
     due += owed; paid += e.paid || 0
     if (e.mode === 'cash') cash += e.paid || 0
     const add = (type, loss) => issues.push({ type, plate: e.plate, loss, shift: shift.id, ref: e.ticket || '-' })
-    if (!e.ticket) add('no_ticket', owed - (e.paid || 0))
+    if (!e.ticket) add('no_ticket', Math.max(0, owed - (e.paid || 0)))
     else if (!e.paid) add('unpaid', owed)
     else if (e.paid < owed) add('short', owed - e.paid)
     if (e.tagPlate && e.tagPlate !== e.plate) add('plate', 0)

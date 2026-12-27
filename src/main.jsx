@@ -20,6 +20,7 @@ function Root() {
   const [at, setAt] = useState(read)
   useEffect(() => { const f = () => { setAt(read()); scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   const app = APPS.find(a => a[0] === at)
+  useEffect(() => { document.title = app ? `${app[1]}, ${app[2]} MVP` : 'Six product MVPs, Rishi Gautam' }, [app])
   if (!app) return <main className="home"><header><p className="who">Rishi Gautam, product design lead</p><h1>Six industries, six gaps, six working products</h1></header>
     <nav aria-label="Products">{APPS.map(([id, name, field, line]) => <a key={id} href={'#/' + id} className={'card c-' + id}><small>{field}</small><b>{name}</b><span>{line}</span></a>)}</nav><footer>All names, plates, patients and amounts are sample data.</footer></main>
   const View = app[4]

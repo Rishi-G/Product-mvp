@@ -8,6 +8,6 @@
 
 **What the MVP does.** Works out the due date and interest, then picks the gentlest useful step from how late the invoice is, how much the buyer matters and whether invoice discounting is possible. It also writes the message.
 
-**Limits.** The bank rate is typed in and must be checked. This is a planning aid, not legal or tax advice.
+**Limits.** The bank rate starts at 6.25% ([RBI, Dec 2026](https://rbi.org.in/scripts/FS_PressRelease.aspx?fn=2752&prid=64220)) and must be checked. The 30% share and the 90-day cut-off for a large buyer are my own judgement. This is a planning aid, not legal or tax advice.
 
 **Next.** Import invoices from accounting software and track days to payment.
