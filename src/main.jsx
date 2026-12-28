@@ -16,11 +16,11 @@ import MarketingMini from './apps/marketing/Mini.jsx'
 import DeliveryMini from './apps/delivery/Mini.jsx'
 export const APPS = [
   ['parking', 'LotLedger', 'Parking', 'Run a paid lot: gates, plate reads, sessions, tickets and money.', Parking, ParkingMini],
-  ['health', 'ClaimReady', 'Healthcare', 'Catch what will bounce a cashless claim before it is sent.', Health, HealthMini],
+  ['health', 'ClaimReady', 'Healthcare', 'Run a hospital cashless desk: admissions, claims, appeals and money owed.', Health, HealthMini],
   ['fintech', 'DueRight', 'Fintech', 'See where the money is: cash, late bills, losses and stock.', Fintech, FintechMini],
-  ['hiring', 'ProofHire', 'Recruitment', 'Rank people by proof of skill, not by a polished resume.', Hiring, HiringMini],
-  ['marketing', 'AnswerCheck', 'Marketing', 'See what AI assistants get wrong about a local business.', Marketing, MarketingMini],
-  ['delivery', 'AgentGate', 'Project delivery', 'Decide which AI agents are safe to launch.', Delivery, DeliveryMini],
+  ['hiring', 'ProofHire', 'Recruitment', 'Hire on proof of skill: jobs, candidates, interviews and offers.', Hiring, HiringMini],
+  ['marketing', 'AnswerCheck', 'Marketing', 'Look after a local business online: AI answers, listings and reviews.', Marketing, MarketingMini],
+  ['delivery', 'AgentGate', 'Project delivery', 'Launch, watch and stop the AI agents a company runs.', Delivery, DeliveryMini],
 ]
 function Root() {
   const read = () => location.hash.slice(2).split('/')[0]

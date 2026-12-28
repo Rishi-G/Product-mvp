@@ -2,16 +2,18 @@
 
 **[Open the live demo](https://rishi-g.github.io/Product-mvp/)**
 
-Six small working products, each for one gap in a different industry. By Rishi Gautam, product design lead.
+Six working products for six industries, each with five connected screens. By Rishi Gautam, product design lead.
 
-| Product | Industry | The gap |
-|---|---|---|
-| [LotLedger](src/apps/parking) | Parking | Operators see totals, not which shift lost the money |
-| [ClaimReady](src/apps/health) | Healthcare | Cashless claims fail at discharge for reasons known earlier |
-| [DueRight](src/apps/fintech) | Fintech | Small suppliers have rights but fear losing the buyer |
-| [ProofHire](src/apps/hiring) | Recruitment | Polished resumes no longer show who can do the job |
-| [AnswerCheck](src/apps/marketing) | Marketing | AI assistants skip or misstate local businesses |
-| [AgentGate](src/apps/delivery) | Project delivery | AI agents launch before anyone checks the controls |
+| Product | Industry | Who it is for | Screens |
+|---|---|---|---|
+| [LotLedger](src/apps/parking) | Parking | Manager and gate staff of a paid lot | Live, Gates (plate reads), Sessions, Tickets, Money |
+| [ClaimReady](src/apps/health) | Healthcare | Cashless insurance desk of a hospital | Desk, Admissions, Claims, Rejections, Reports |
+| [DueRight](src/apps/fintech) | Fintech | Owner of a small supply business | Today, Collect, Money loss, Stock, Reports |
+| [ProofHire](src/apps/hiring) | Recruitment | Recruiter or hiring manager | Today, Jobs, Candidates, Interviews, Reports |
+| [AnswerCheck](src/apps/marketing) | Marketing | Whoever looks after local businesses online | Today, AI answers, Listings, Reviews, Report |
+| [AgentGate](src/apps/delivery) | Project delivery | Manager responsible for a company's AI agents | Today, Agents, Reviews, Live, Money |
+
+Each folder has its own README with the problem, sources, main flows and limits.
 
 ## Run it
 
@@ -24,10 +26,10 @@ npm run build   # static site in dist/
 
 ## How the screens work
 
-Every tool answers one plain question with one picture you can tap: a parking lot, patients in rings, money as tokens, a proof board, a chat, a staircase. A dark panel then gives the single next thing to do. Base styles, drawn faces and form parts are in `src/shared` and `src/style.css`; each tool sets its own colours in its `app.css`.
+The screens of a product share one state. An action on one changes the others: a car let in at the gate appears on the live map, becomes an overstay when time passes, and its payment shows up in the money screen. The first screen of each product says what needs attention now and links straight to it.
 
 ## How it is built
 
-React 19 and Vite, with no backend. Each product folder has `logic.js` (plain functions with the rules), `data.js` (sample data), `logic.test.js`, `App.jsx` (the screen), `app.css` and `Mini.jsx` (its picture on the home page). The rules never touch the screen, so they can move to a server later.
+React 19 and Vite, with no backend, coded with AI assistance. Each product folder has `logic.js` (plain functions with the rules), `data.js` (sample data), `logic.test.js`, the screens, and `app.css`. The shared frame, form parts and drawn faces are in `src/shared`. The rules never touch the screen, so they can move to a server later. Cameras, insurers, assistants and payments are simulated.
 
 All names, vehicles, patients, invoices and candidates are invented. Nothing is saved or sent. These are MVPs: none has been tested with customers yet.
